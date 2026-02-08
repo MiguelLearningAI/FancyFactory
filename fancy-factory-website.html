@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fancy Factory - Innovative Contact Tracking Solutions</title>
+    <meta name="description" content="We research new ways to keep track of your contacts by combining a dedicated team with ease of use. Our offline device implements years of scientific discovery for seniors.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#8B5CF6',
+                            foreground: '#FFFFFF',
+                        },
+                        background: '#FAFAFA',
+                        foreground: '#1A1A2E',
+                        card: '#FFFFFF',
+                        'card-foreground': '#1A1A2E',
+                        muted: '#F3F4F6',
+                        'muted-foreground': '#6B7280',
+                        accent: '#E5E7EB',
+                        'accent-foreground': '#1A1A2E',
+                        border: '#E5E7EB',
+                        input: '#E5E7EB',
+                        ring: '#8B5CF6',
+                    },
+                    borderRadius: {
+                        lg: '0.625rem',
+                        md: '0.5rem',
+                        sm: '0.375rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+        }
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+        }
+        .nav-link.active {
+            color: #8B5CF6;
+            font-weight: 600;
+        }
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        .card {
+            border: 2px solid #E5E7EB;
+            transition: border-color 0.2s ease;
+        }
+        .card:hover {
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background-color: #8B5CF6;
+            color: white;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #7C3AED;
+        }
+        .btn-outline {
+            background-color: transparent;
+            color: #1A1A2E;
+            border: 2px solid #E5E7EB;
+        }
+        .btn-outline:hover {
+            background-color: #F3F4F6;
+        }
+        .btn-lg {
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            background-color: #F3F4F6;
+        }
+        .badge-secondary {
+            background-color: rgba(139, 92, 246, 0.1);
+            color: #8B5CF6;
+        }
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: flex;
+            }
+        }
+        @media (min-width: 769px) {
+            .desktop-nav {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-background text-foreground">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur">
+        <div class="container mx-auto px-4">
+            <div class="flex h-16 items-center justify-between">
+                <!-- Logo -->
+                <a href="#" onclick="showPage('home')" class="flex items-center space-x-2">
+                    <div class="h-10 w-10 rounded-lg bg-primary flex items-center justify-center">
+                        <span class="text-2xl font-bold text-primary-foreground">FF</span>
+                    </div>
+                    <span class="hidden sm:inline-block text-xl font-bold">Fancy Factory</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="desktop-nav items-center space-x-6">
+                    <a href="#" onclick="showPage('home')" class="nav-link text-sm font-medium transition-colors hover:text-primary" data-page="home">Home</a>
+                    <a href="#" onclick="showPage('information')" class="nav-link text-sm font-medium transition-colors hover:text-primary" data-page="information">About Us</a>
+                    <a href="#" onclick="showPage('products')" class="nav-link text-sm font-medium transition-colors hover:text-primary" data-page="products">Products</a>
+                    <a href="#" onclick="showPage('terms')" class="nav-link text-sm font-medium transition-colors hover:text-primary" data-page="terms">Terms of Service</a>
+                </nav>
+
+                <!-- Contact Info (Desktop) -->
+                <div class="hidden lg:flex items-center space-x-4 text-sm text-muted-foreground">
+                    <a href="tel:+1234567890" class="flex items-center space-x-1 hover:text-primary">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        <span>(123) 456-7890</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="mobile-menu-btn p-2 rounded-md hover:bg-muted">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed inset-y-0 right-0 w-80 bg-white border-l shadow-xl z-50 p-6">
+        <button onclick="toggleMobileMenu()" class="absolute top-4 right-4 p-2 rounded-md hover:bg-muted">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <nav class="flex flex-col space-y-4 mt-12">
+            <a href="#" onclick="showPage('home'); toggleMobileMenu();" class="text-lg font-medium transition-colors hover:text-primary">Home</a>
+            <a href="#" onclick="showPage('information'); toggleMobileMenu();" class="text-lg font-medium transition-colors hover:text-primary">About Us</a>
+            <a href="#" onclick="showPage('products'); toggleMobileMenu();" class="text-lg font-medium transition-colors hover:text-primary">Products</a>
+            <a href="#" onclick="showPage('terms'); toggleMobileMenu();" class="text-lg font-medium transition-colors hover:text-primary">Terms of Service</a>
+            <div class="pt-4 border-t space-y-2">
+                <a href="tel:+1234567890" class="flex items-center space-x-2 text-sm hover:text-primary">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                    <span>(123) 456-7890</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+    <div id="mobileOverlay" onclick="toggleMobileMenu()" class="fixed inset-0 bg-black/50 z-40 hidden"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        <!-- HOME PAGE -->
+        <section id="page-home" class="page-section active">
+            <!-- Hero Section -->
+            <section class="bg-gradient-to-b from-primary/10 to-background py-16 md:py-24">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-4xl mx-auto text-center space-y-6">
+                        <div class="inline-flex items-center space-x-2 bg-primary/20 text-primary px-4 py-2 rounded-full text-sm font-medium">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                            <span>Designed for Seniors</span>
+                        </div>
+                        <h1 class="text-4xl md:text-6xl font-bold tracking-tight">
+                            Stay Connected, <span class="text-primary">Effortlessly</span>
+                        </h1>
+                        <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+                            Experience the freedom of keeping track of your contacts without the hassle. Our innovative offline device combines years of scientific discovery with simplicity you'll love.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                            <button onclick="showPage('products')" class="btn btn-primary btn-lg">Explore Our Products</button>
+                            <button onclick="showPage('information')" class="btn btn-outline btn-lg">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="py-16 md:py-24">
+                <div class="container mx-auto px-4">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-4">Why Choose Fancy Factory?</h2>
+                        <p class="text-muted-foreground text-lg">
+                            We've combined cutting-edge research with senior-friendly design to create a contact tracking solution like no other.
+                        </p>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                        <div class="card bg-white p-6 rounded-lg">
+                            <div class="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                                <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Offline Functionality</h3>
+                            <p class="text-muted-foreground">No internet needed. Your contacts are always accessible, anywhere, anytime.</p>
+                        </div>
+                        <div class="card bg-white p-6 rounded-lg">
+                            <div class="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                                <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Senior-Friendly Design</h3>
+                            <p class="text-muted-foreground">Large buttons, clear display, and intuitive interface designed with seniors in mind.</p>
+                        </div>
+                        <div class="card bg-white p-6 rounded-lg">
+                            <div class="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                                <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Instant Access</h3>
+                            <p class="text-muted-foreground">Find any contact in seconds with our scientifically optimized search system.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Product Preview Section -->
+            <section class="py-16 md:py-24 bg-muted/30">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="grid lg:grid-cols-2 gap-12 items-center">
+                            <div class="space-y-6">
+                                <h2 class="text-3xl md:text-4xl font-bold">Our Flagship Product</h2>
+                                <p class="text-lg text-muted-foreground">
+                                    Introducing the ContactKeeper Pro - a revolutionary device designed specifically for seniors who want to stay connected without the complexity of modern smartphones.
+                                </p>
+                                <div class="space-y-3">
+                                    <div class="flex items-center space-x-3">
+                                        <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                        <span>No complicated setup required</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                        <span>Works without Wi-Fi or cellular data</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                        <span>Long battery life - lasts for weeks</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                        <span>Durable and lightweight design</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                        <span>Backed by scientific research</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                        <span>Dedicated customer support team</span>
+                                    </div>
+                                </div>
+                                <div class="pt-4">
+                                    <button onclick="showPage('products')" class="btn btn-primary btn-lg w-full sm:w-auto">Learn More About Our Products</button>
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <div class="card bg-white p-8 rounded-lg">
+                                    <div class="aspect-square bg-gradient-to-br from-primary/20 to-primary/5 rounded-lg flex items-center justify-center">
+                                        <div class="text-center space-y-4">
+                                            <div class="h-32 w-32 mx-auto rounded-full bg-primary flex items-center justify-center">
+                                                <svg class="h-16 w-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                            </div>
+                                            <div>
+                                                <h3 class="text-2xl font-bold">ContactKeeper Pro</h3>
+                                                <p class="text-muted-foreground">Your Personal Contact Assistant</p>
+                                            </div>
+                                            <div class="flex justify-center space-x-4 text-sm text-muted-foreground">
+                                                <div class="flex items-center space-x-1">
+                                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path></svg>
+                                                    <span>Offline Ready</span>
+                                                </div>
+                                                <div class="flex items-center space-x-1">
+                                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                                                    <span>Secure</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Social Media CTA Section -->
+            <section class="py-16 md:py-24 bg-primary">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-3xl mx-auto text-center space-y-6">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white">Join Our Community</h2>
+                        <p class="text-lg text-white/90">
+                            Follow us on social media to stay updated with the latest news, tips, and special offers. Be part of a growing community of seniors embracing technology with confidence.
+                        </p>
+                        <div class="flex justify-center space-x-4 pt-4">
+                            <a href="#" class="h-14 w-14 rounded-full bg-white hover:bg-white/80 flex items-center justify-center text-primary transition-colors" aria-label="Facebook">
+                                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path></svg>
+                            </a>
+                            <a href="#" class="h-14 w-14 rounded-full bg-white hover:bg-white/80 flex items-center justify-center text-primary transition-colors" aria-label="Twitter">
+                                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path></svg>
+                            </a>
+                            <a href="#" class="h-14 w-14 rounded-full bg-white hover:bg-white/80 flex items-center justify-center text-primary transition-colors" aria-label="Instagram">
+                                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+                            </a>
+                            <a href="#" class="h-14 w-14 rounded-full bg-white hover:bg-white/80 flex items-center justify-center text-primary transition-colors" aria-label="LinkedIn">
+                                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path><circle cx="4" cy="4" r="2"></circle></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Us Section -->
+            <section id="contact" class="py-16 md:py-24">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-2xl mx-auto">
+                        <div class="text-center mb-12">
+                            <h2 class="text-3xl md:text-4xl font-bold mb-4">Contact Us</h2>
+                            <p class="text-lg text-muted-foreground">
+                                Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+                            </p>
+                        </div>
+                        <div class="card bg-white p-8 rounded-lg">
+                            <h3 class="text-xl font-semibold mb-4">Get in Touch</h3>
+                            <p class="text-muted-foreground mb-6">Fill out the form below and we'll get back to you shortly.</p>
+                            <form onsubmit="handleContactSubmit(event)" class="space-y-6">
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div class="space-y-2">
+                                        <label class="text-sm font-medium">Name *</label>
+                                        <input type="text" id="contact-name" required placeholder="Your full name" class="w-full px-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label class="text-sm font-medium">Email *</label>
+                                        <input type="email" id="contact-email" required placeholder="your@email.com" class="w-full px-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-sm font-medium">Phone Number</label>
+                                    <input type="tel" id="contact-phone" placeholder="(123) 456-7890" class="w-full px-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-sm font-medium">Message *</label>
+                                    <textarea id="contact-message" required placeholder="How can we help you?" rows="5" class="w-full px-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-primary"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-lg w-full">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- INFORMATION PAGE -->
+        <section id="page-information" class="page-section">
+            <!-- Hero Section -->
+            <section class="bg-gradient-to-b from-primary/10 to-background py-16 md:py-24">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-4xl mx-auto text-center space-y-6">
+                        <h1 class="text-4xl md:text-6xl font-bold tracking-tight">
+                            About <span class="text-primary">Fancy Factory</span>
+                        </h1>
+                        <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+                            We're on a mission to help seniors stay connected with the people who matter most, using technology designed specifically for them.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mission & Vision -->
+            <section class="py-16 md:py-24">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="grid md:grid-cols-2 gap-12">
+                            <div class="card bg-white p-6 rounded-lg">
+                                <div class="flex items-center space-x-3 mb-4">
+                                    <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                                    <h2 class="text-2xl font-bold">Our Mission</h2>
+                                </div>
+                                <p class="text-lg text-muted-foreground leading-relaxed">
+                                    To provide seniors with easy-to-use, offline-capable contact tracking solutions that help them maintain meaningful connections with family, friends, and caregivers. We believe everyone deserves access to technology that works for them, not against them.
+                                </p>
+                            </div>
+                            <div class="card bg-white p-6 rounded-lg">
+                                <div class="flex items-center space-x-3 mb-4">
+                                    <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                                    <h2 class="text-2xl font-bold">Our Vision</h2>
+                                </div>
+                                <p class="text-lg text-muted-foreground leading-relaxed">
+                                    A world where technology empowers seniors to live more connected, independent, and fulfilling lives. We envision a future where age is never a barrier to staying in touch with the people who matter most.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Our Values -->
+            <section class="py-16 md:py-24 bg-muted/30">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="text-center mb-12">
+                            <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Values</h2>
+                            <p class="text-lg text-muted-foreground">These core principles guide everything we do at Fancy Factory</p>
+                        </div>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="card bg-white p-6 rounded-lg">
+                                <div class="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                                    <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                                </div>
+                                <h3 class="font-semibold mb-2">Compassion First</h3>
+                                <p class="text-sm text-muted-foreground">We design every product with genuine care for seniors.</p>
+                            </div>
+                            <div class="card bg-white p-6 rounded-lg">
+                                <div class="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                                    <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                                </div>
+                                <h3 class="font-semibold mb-2">Innovation</h3>
+                                <p class="text-sm text-muted-foreground">Years of research drive our cutting-edge solutions.</p>
+                            </div>
+                            <div class="card bg-white p-6 rounded-lg">
+                                <div class="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                                    <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                                </div>
+                                <h3 class="font-semibold mb-2">Trust & Security</h3>
+                                <p class="text-sm text-muted-foreground">Your data and privacy are paramount to us.</p>
+                            </div>
+                            <div class="card bg-white p-6 rounded-lg">
+                                <div class="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                                    <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                </div>
+                                <h3 class="font-semibold mb-2">Community Focus</h3>
+                                <p class="text-sm text-muted-foreground">We help seniors maintain meaningful relationships.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Our Journey -->
+            <section class="py-16 md:py-24">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="text-center mb-12">
+                            <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Journey</h2>
+                            <p class="text-lg text-muted-foreground">From a simple idea to a trusted name</p>
+                        </div>
+                        <div class="space-y-8">
+                            <div class="relative pl-8 pb-8 border-l-2 border-primary/30 last:pb-0">
+                                <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>
+                                <div class="mb-2"><span class="text-primary font-bold text-lg">2015</span></div>
+                                <h3 class="text-xl font-semibold mb-2">The Beginning</h3>
+                                <p class="text-muted-foreground">Fancy Factory was founded with a simple mission: make technology accessible and useful for seniors.</p>
+                            </div>
+                            <div class="relative pl-8 pb-8 border-l-2 border-primary/30 last:pb-0">
+                                <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>
+                                <div class="mb-2"><span class="text-primary font-bold text-lg">2017</span></div>
+                                <h3 class="text-xl font-semibold mb-2">First Prototype</h3>
+                                <p class="text-muted-foreground">After two years of research, we developed our first offline contact tracking device prototype.</p>
+                            </div>
+                            <div class="relative pl-8 pb-8 border-l-2 border-primary/30 last:pb-0">
+                                <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>
+                                <div class="mb-2"><span class="text-primary font-bold text-lg">2019</span></div>
+                                <h3 class="text-xl font-semibold mb-2">Launch of ContactKeeper</h3>
+                                <p class="text-muted-foreground">Our flagship product hit the market, receiving overwhelming positive feedback.</p>
+                            </div>
+                            <div class="relative pl-8 pb-8 border-l-2 border-primary/30 last:pb-0">
+                                <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>
+                                <div class="mb-2"><span class="text-primary font-bold text-lg">2021</span></div>
+                                <h3 class="text-xl font-semibold mb-2">Expansion</h3>
+                                <p class="text-muted-foreground">Grew our team and expanded our product line to serve diverse needs of seniors.</p>
+                            </div>
+                            <div class="relative pl-8 pb-8 border-l-2 border-primary/30 last:pb-0">
+                                <div class="absolute -left-2 top-0 h-4 w-4 rounded-full bg-primary"></div>
+                                <div class="mb-2"><span class="text-primary font-bold text-lg">2024</span></div>
+                                <h3 class="text-xl font-semibold mb-2">Continuing Innovation</h3>
+                                <p class="text-muted-foreground">Today, we continue to innovate and improve, always with our core mission at heart.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why We Exist -->
+            <section class="py-16 md:py-24 bg-muted/30">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="card bg-white p-8 rounded-lg border-2 bg-primary/5">
+                            <h2 class="text-2xl md:text-3xl text-center font-bold mb-6">Why We Do What We Do</h2>
+                            <div class="space-y-4 text-muted-foreground">
+                                <p class="text-lg leading-relaxed">
+                                    At Fancy Factory, we believe that staying connected shouldn't require a degree in technology. We've seen too many seniors feel isolated or frustrated by devices that weren't designed with them in mind.
+                                </p>
+                                <p class="text-lg leading-relaxed">
+                                    Our founder's own experience with her grandmother sparked the idea that became Fancy Factory. After watching her struggle with smartphones and losing contact information in app updates, she knew there had to be a better way.
+                                </p>
+                                <p class="text-lg leading-relaxed">
+                                    That's why we create solutions that work offline, have intuitive interfaces, and are built on years of research into how seniors interact with technology. Every product we make is a step toward our vision of a world where age is never a barrier to connection.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- PRODUCTS PAGE -->
+        <section id="page-products" class="page-section">
+            <!-- Hero Section -->
+            <section class="bg-gradient-to-b from-primary/10 to-background py-16 md:py-24">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="grid lg:grid-cols-2 gap-12 items-center">
+                            <div class="space-y-6">
+                                <span class="badge badge-secondary">
+                                    <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path></svg>
+                                    Best Seller
+                                </span>
+                                <h1 class="text-4xl md:text-5xl font-bold tracking-tight">ContactKeeper Pro</h1>
+                                <p class="text-xl text-primary font-semibold">Your Personal Contact Assistant</p>
+                                <p class="text-lg text-muted-foreground">
+                                    A revolutionary offline device designed specifically for seniors who want to stay connected without the complexity of modern technology.
+                                </p>
+                                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                                    <button class="btn btn-primary btn-lg">Order Now - $149.99</button>
+                                    <button class="btn btn-outline btn-lg">Learn More</button>
+                                </div>
+                                <p class="text-sm text-muted-foreground pt-2">Free shipping • 30-day money-back guarantee • 2-year warranty</p>
+                            </div>
+                            <div class="relative">
+                                <div class="card bg-white p-8 rounded-lg">
+                                    <div class="aspect-square bg-gradient-to-br from-primary/20 to-primary/5 rounded-lg flex items-center justify-center">
+                                        <div class="text-center space-y-4">
+                                            <div class="h-40 w-40 mx-auto rounded-full bg-primary flex items-center justify-center">
+                                                <svg class="h-20 w-20 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                            </div>
+                                            <div>
+                                                <h3 class="text-3xl font-bold">ContactKeeper Pro</h3>
+                                                <p class="text-muted-foreground text-lg">Your Personal Contact Assistant</p>
+                                            </div>
+                                            <div class="text-4xl font-bold text-primary">$149.99</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="py-16 md:py-24">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="text-center mb-12">
+                            <h2 class="text-3xl md:text-4xl font-bold mb-4">Key Features</h2>
+                            <p class="text-lg text-muted-foreground">Designed with seniors in mind, backed by years of research</p>
+                        </div>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="card bg-white p-6 rounded-lg">
+                                <div class="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                                    <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                                </div>
+                                <h3 class="font-semibold mb-2">100% Offline</h3>
+                                <p class="text-muted-foreground">No internet connection required. Your contacts are always accessible, anywhere.</p>
+                            </div>
+                            <div class="card bg-white p-6 rounded-lg">
+                                <div class="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                                    <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                                </div>
+                                <h3 class="font-semibold mb-2">Large, Clear Display</h3>
+                                <p class="text-muted-foreground">High-contrast screen with large, easy-to-read text.</p>
+                            </div>
+                            <div class="card bg-white p-6 rounded-lg">
+                                <div class="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                                    <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                                </div>
+                                <h3 class="font-semibold mb-2">Secure Storage</h3>
+                                <p class="text-muted-foreground">Your contacts are stored locally and encrypted.</p>
+                            </div>
+                            <div class="card bg-white p-6 rounded-lg">
+                                <div class="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                                    <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                </div>
+                                <h3 class="font-semibold mb-2">Weeks of Battery Life</h3>
+                                <p class="text-muted-foreground">Charge once and use for weeks.</p>
+                            </div>
+                            <div class="card bg-white p-6 rounded-lg">
+                                <div class="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                                    <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                                </div>
+                                <h3 class="font-semibold mb-2">Instant Search</h3>
+                                <p class="text-muted-foreground">Find any contact in seconds.</p>
+                            </div>
+                            <div class="card bg-white p-6 rounded-lg">
+                                <div class="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                                    <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+                                </div>
+                                <h3 class="font-semibold mb-2">Store Thousands</h3>
+                                <p class="text-muted-foreground">Keep up to 10,000 contacts.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Specifications -->
+            <section class="py-16 md:py-24 bg-muted/30">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="text-center mb-12">
+                            <h2 class="text-3xl md:text-4xl font-bold mb-4">Technical Specifications</h2>
+                            <p class="text-lg text-muted-foreground">Everything you need to know</p>
+                        </div>
+                        <div class="card bg-white p-6 rounded-lg">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="space-y-1 pb-4 border-b last:border-0">
+                                    <p class="text-sm font-medium text-muted-foreground">Display</p>
+                                    <p class="text-lg font-semibold">5.5" High-Contrast Touchscreen</p>
+                                </div>
+                                <div class="space-y-1 pb-4 border-b last:border-0">
+                                    <p class="text-sm font-medium text-muted-foreground">Storage</p>
+                                    <p class="text-lg font-semibold">32GB Internal (10,000+ contacts)</p>
+                                </div>
+                                <div class="space-y-1 pb-4 border-b last:border-0">
+                                    <p class="text-sm font-medium text-muted-foreground">Battery</p>
+                                    <p class="text-lg font-semibold">Up to 3 weeks of standby time</p>
+                                </div>
+                                <div class="space-y-1 pb-4 border-b last:border-0">
+                                    <p class="text-sm font-medium text-muted-foreground">Dimensions</p>
+                                    <p class="text-lg font-semibold">6.2" x 3.2" x 0.6"</p>
+                                </div>
+                                <div class="space-y-1 pb-4 border-b last:border-0">
+                                    <p class="text-sm font-medium text-muted-foreground">Weight</p>
+                                    <p class="text-lg font-semibold">6.3 ounces (lightweight)</p>
+                                </div>
+                                <div class="space-y-1 pb-4 border-b last:border-0">
+                                    <p class="text-sm font-medium text-muted-foreground">Warranty</p>
+                                    <p class="text-lg font-semibold">2-year limited warranty</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Use Cases -->
+            <section class="py-16 md:py-24">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="text-center mb-12">
+                            <h2 class="text-3xl md:text-4xl font-bold mb-4">Perfect For</h2>
+                            <p class="text-lg text-muted-foreground">Discover how ContactKeeper Pro can help you</p>
+                        </div>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="card bg-white p-6 rounded-lg">
+                                <h3 class="font-semibold text-lg mb-2">For Seniors Living Alone</h3>
+                                <p class="text-muted-foreground">Keep all your important contacts easily accessible. No need to remember phone numbers or search through old address books.</p>
+                            </div>
+                            <div class="card bg-white p-6 rounded-lg">
+                                <h3 class="font-semibold text-lg mb-2">For Family Caregivers</h3>
+                                <p class="text-muted-foreground">Help your loved ones stay organized. Easily import and manage their contacts from your computer.</p>
+                            </div>
+                            <div class="card bg-white p-6 rounded-lg">
+                                <h3 class="font-semibold text-lg mb-2">For Senior Communities</h3>
+                                <p class="text-muted-foreground">Provide residents with a simple, reliable way to manage their social connections and emergency contacts.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="py-16 md:py-24 bg-primary">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-3xl mx-auto text-center space-y-6">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white">Ready to Stay Connected?</h2>
+                        <p class="text-lg text-white/90">
+                            Join thousands of seniors who have simplified their contact management with ContactKeeper Pro.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                            <button class="btn bg-white text-primary btn-lg hover:bg-white/90">Order Now - $149.99</button>
+                            <button class="btn border-2 border-white text-white btn-lg hover:bg-white/10">Contact Sales</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- TERMS PAGE -->
+        <section id="page-terms" class="page-section">
+            <!-- Hero Section -->
+            <section class="bg-gradient-to-b from-primary/10 to-background py-16 md:py-24">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-4xl mx-auto text-center space-y-6">
+                        <h1 class="text-4xl md:text-6xl font-bold tracking-tight">
+                            Terms of <span class="text-primary">Service</span>
+                        </h1>
+                        <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+                            Please read these terms carefully before using our products and services.
+                        </p>
+                        <p class="text-sm text-muted-foreground">Last Updated: December 2024</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Terms Content -->
+            <section class="py-16 md:py-24">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="card bg-white p-8 md:p-12 rounded-lg border-2 space-y-8">
+                            <!-- Introduction -->
+                            <div class="space-y-4">
+                                <h2 class="text-2xl font-bold">1. Introduction</h2>
+                                <p class="text-muted-foreground leading-relaxed">
+                                    Welcome to Fancy Factory ("we," "our," or "us"). These Terms of Service ("Terms") govern your use of our website, products, and services (collectively, the "Services"). By accessing or using our Services, you agree to be bound by these Terms.
+                                </p>
+                            </div>
+
+                            <hr class="my-8 border-border">
+
+                            <!-- Acceptance of Terms -->
+                            <div class="space-y-4">
+                                <h2 class="text-2xl font-bold">2. Acceptance of Terms</h2>
+                                <p class="text-muted-foreground leading-relaxed">
+                                    By accessing and using this website and our Services, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
+                                </p>
+                            </div>
+
+                            <hr class="my-8 border-border">
+
+                            <!-- Description of Service -->
+                            <div class="space-y-4">
+                                <h2 class="text-2xl font-bold">3. Description of Service</h2>
+                                <p class="text-muted-foreground leading-relaxed">
+                                    Fancy Factory provides contact tracking devices and related services, including offline contact tracking devices, customer support services, product documentation and guides, software updates and maintenance, and online information and resources.
+                                </p>
+                            </div>
+
+                            <hr class="my-8 border-border">
+
+                            <!-- User Responsibilities -->
+                            <div class="space-y-4">
+                                <h2 class="text-2xl font-bold">4. User Responsibilities</h2>
+                                <p class="text-muted-foreground leading-relaxed mb-4">As a user of our Services, you agree to:</p>
+                                <ul class="list-disc list-inside space-y-2 text-muted-foreground ml-4">
+                                    <li>Provide accurate and complete information when required</li>
+                                    <li>Maintain the security of your account and devices</li>
+                                    <li>Use our Services for lawful purposes only</li>
+                                    <li>Not attempt to reverse engineer or modify our products</li>
+                                    <li>Not use our Services to harass, abuse, or harm others</li>
+                                    <li>Comply with all applicable laws and regulations</li>
+                                </ul>
+                            </div>
+
+                            <hr class="my-8 border-border">
+
+                            <!-- Privacy Policy -->
+                            <div class="space-y-4">
+                                <h2 class="text-2xl font-bold">5. Privacy Policy</h2>
+                                <p class="text-muted-foreground leading-relaxed">
+                                    Your privacy is important to us. Our Privacy Policy explains how we collect, use, and protect your information. By using our Services, you agree to the collection and use of information in accordance with our Privacy Policy. Please note that our contact tracking devices store your contact information locally on the device.
+                                </p>
+                            </div>
+
+                            <hr class="my-8 border-border">
+
+                            <!-- Intellectual Property -->
+                            <div class="space-y-4">
+                                <h2 class="text-2xl font-bold">6. Intellectual Property</h2>
+                                <p class="text-muted-foreground leading-relaxed">
+                                    All content, trademarks, and intellectual property displayed on our website and in our products are owned by Fancy Factory or our licensors and are protected by international copyright, trademark, and other intellectual property laws. You may not use, reproduce, modify, or distribute any of our content or intellectual property without our express written permission.
+                                </p>
+                            </div>
+
+                            <hr class="my-8 border-border">
+
+                            <!-- Product Warranty -->
+                            <div class="space-y-4">
+                                <h2 class="text-2xl font-bold">7. Product Warranty</h2>
+                                <p class="text-muted-foreground leading-relaxed">
+                                    Fancy Factory products come with a limited warranty as specified in the product documentation. The warranty covers manufacturing defects and malfunctions under normal use conditions. The warranty does not cover damage resulting from misuse, unauthorized modifications, accidents, or normal wear and tear.
+                                </p>
+                            </div>
+
+                            <hr class="my-8 border-border">
+
+                            <!-- Limitation of Liability -->
+                            <div class="space-y-4">
+                                <h2 class="text-2xl font-bold">8. Limitation of Liability</h2>
+                                <p class="text-muted-foreground leading-relaxed">
+                                    To the fullest extent permitted by law, Fancy Factory shall not be liable for any indirect, incidental, special, consequential, or punitive damages, resulting from your access to or use of or inability to access or use our Services.
+                                </p>
+                            </div>
+
+                            <hr class="my-8 border-border">
+
+                            <!-- Contact Information -->
+                            <div class="space-y-4">
+                                <h2 class="text-2xl font-bold">9. Contact Information</h2>
+                                <p class="text-muted-foreground leading-relaxed">
+                                    If you have any questions about these Terms, please contact us:
+                                </p>
+                                <div class="space-y-2 text-muted-foreground">
+                                    <p><strong>Email:</strong> info@fancyfactory.com</p>
+                                    <p><strong>Phone:</strong> (123) 456-7890</p>
+                                    <p><strong>Address:</strong> 123 Innovation Drive, San Francisco, CA 94102</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t bg-muted/30 mt-auto">
+        <div class="container mx-auto px-4 py-8 md:py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="h-10 w-10 rounded-lg bg-primary flex items-center justify-center">
+                            <span class="text-2xl font-bold text-white">FF</span>
+                        </div>
+                        <span class="text-xl font-bold">Fancy Factory</span>
+                    </div>
+                    <p class="text-sm text-muted-foreground">
+                        Researching new ways to keep track of your contacts with ease. Making life simpler, one connection at a time.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="space-y-4">
+                    <h3 class="font-semibold">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="showPage('home')" class="text-sm text-muted-foreground hover:text-primary">Home</a></li>
+                        <li><a href="#" onclick="showPage('information')" class="text-sm text-muted-foreground hover:text-primary">About Us</a></li>
+                        <li><a href="#" onclick="showPage('products')" class="text-sm text-muted-foreground hover:text-primary">Products</a></li>
+                        <li><a href="#" onclick="showPage('terms')" class="text-sm text-muted-foreground hover:text-primary">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="space-y-4">
+                    <h3 class="font-semibold">Contact Us</h3>
+                    <ul class="space-y-3 text-sm text-muted-foreground">
+                        <li class="flex items-start space-x-2">
+                            <svg class="h-4 w-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            <span>(123) 456-7890</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <svg class="h-4 w-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <span>info@fancyfactory.com</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <svg class="h-4 w-4 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <span>123 Innovation Drive<br>San Francisco, CA 94102</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Social Media -->
+                <div class="space-y-4">
+                    <h3 class="font-semibold">Follow Us</h3>
+                    <div class="flex space-x-3">
+                        <a href="#" class="h-10 w-10 rounded-lg bg-primary hover:bg-primary/80 flex items-center justify-center text-white transition-colors" aria-label="Facebook">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path></svg>
+                        </a>
+                        <a href="#" class="h-10 w-10 rounded-lg bg-primary hover:bg-primary/80 flex items-center justify-center text-white transition-colors" aria-label="Twitter">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path></svg>
+                        </a>
+                        <a href="#" class="h-10 w-10 rounded-lg bg-primary hover:bg-primary/80 flex items-center justify-center text-white transition-colors" aria-label="Instagram">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+                        </a>
+                        <a href="#" class="h-10 w-10 rounded-lg bg-primary hover:bg-primary/80 flex items-center justify-center text-white transition-colors" aria-label="LinkedIn">
+                            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"></path><circle cx="4" cy="4" r="2"></circle></svg>
+                        </a>
+                    </div>
+                    <p class="text-sm text-muted-foreground">Stay connected with us for the latest updates!</p>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="mt-8 pt-8 border-t border-border/50">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                    <p class="text-sm text-muted-foreground">© 2024 Fancy Factory. All rights reserved.</p>
+                    <div class="flex space-x-6 text-sm text-muted-foreground">
+                        <a href="#" onclick="showPage('terms')" class="hover:text-primary">Terms of Service</a>
+                        <a href="#" class="hover:text-primary">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page navigation
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected page
+            const targetPage = document.getElementById('page-' + pageName);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageName) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Update URL
+            history.pushState({ page: pageName }, '', '#' + pageName);
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const overlay = document.getElementById('mobileOverlay');
+            menu.classList.toggle('open');
+            overlay.classList.toggle('hidden');
+        }
+
+        // Contact form submission
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const phone = document.getElementById('contact-phone').value;
+            const message = document.getElementById('contact-message').value;
+
+            console.log('Form submitted:', { name, email, phone, message });
+            alert('Thank you for contacting us! We will get back to you soon.');
+
+            // Reset form
+            document.getElementById('contact-name').value = '';
+            document.getElementById('contact-email').value = '';
+            document.getElementById('contact-phone').value = '';
+            document.getElementById('contact-message').value = '';
+        }
+
+        // Handle browser back/forward buttons
+        window.addEventListener('popstate', function(event) {
+            if (event.state && event.state.page) {
+                showPage(event.state.page);
+            }
+        });
+
+        // Check URL hash on page load
+        window.addEventListener('load', function() {
+            const hash = window.location.hash.substring(1);
+            if (hash && ['home', 'information', 'products', 'terms'].includes(hash)) {
+                showPage(hash);
+            }
+        });
+    </script>
+</body>
+</html>
